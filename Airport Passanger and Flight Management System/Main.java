@@ -3,7 +3,6 @@
  * Project: Topic 2 - Airport Passenger and Flight Management System
  * Student Name: Sinan Mert Saranç
  * Student ID: 250446002
- * Date: 24.11.2026
  * Description: Main class to run test scenarios for Tasks 1-4.
  */
 
@@ -14,6 +13,7 @@ public class Main {
                 testTask1();
     }
 
+     //* Date: 24.11.2026
     public static void testTask1(){
         PassengerList passengerList = new PassengerList();
 
