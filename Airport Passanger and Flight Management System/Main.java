@@ -11,6 +11,8 @@ public class Main {
     public static void main(String[] args){
         System.out.println(" Task 1 - Test Scenario ");
                 testTask1();
+        System.out.println(" \n Task 2 - Test Scenario ");
+                testTask2();
     }
 
      //* Date: 24.11.2026
@@ -41,5 +43,32 @@ public class Main {
         System.out.print("\nFinal ");
         passengerList.printList();
 
+    }
+
+    //* Date: 28.11.2026
+    public static void testTask2(){
+        BoardingQueue boardingQueue = new BoardingQueue();
+
+        // 1. Add 8 boarding requests
+        boardingQueue.enqueue(new BoardingRequest(4848, "VF607", 1001L));
+        boardingQueue.enqueue(new BoardingRequest(6868, "VF607", 1002L));
+        boardingQueue.enqueue(new BoardingRequest(0606, "TK0648", 1003L));
+        boardingQueue.enqueue(new BoardingRequest(1869, "TK5482", 1004L));
+        boardingQueue.enqueue(new BoardingRequest(4650, "TK5618", 1005L));
+        boardingQueue.enqueue(new BoardingRequest(1026, "TK1938", 1006L));
+        boardingQueue.enqueue(new BoardingRequest(1507, "TK1881", 1007L));
+        boardingQueue.enqueue(new BoardingRequest(9108, "TK2551", 1008L));
+
+        System.out.println("\n" + boardingQueue.size() + " boarding requests added.");
+
+        // 2. Process (dequeue) 3 passengers
+        System.out.println("\n3 boarding requests processed:");
+        System.out.println("Processed: " + boardingQueue.dequeue());
+        System.out.println("Processed: " + boardingQueue.dequeue());
+        System.out.println("Processed: " + boardingQueue.dequeue());
+
+        // 3. Print the remaining queue
+        System.out.println("\nRemaining queue");
+        boardingQueue.printQueue();
     }
 }
