@@ -70,5 +70,6 @@ public class Main {
         // 3. Print the remaining queue
         System.out.println("\nRemaining queue");
         boardingQueue.printQueue();
+
     }
 }
