@@ -58,7 +58,7 @@ public class BoardingStack {
             System.out.println("Boarding Stack is empty.");
             return;
         }
-        System.out.println("Current Boarding Stack (Top to Bottom):");
+        System.out.println("Current Boarding Stack:");
         Node current = this.top;
         while (current!=null) {
             System.out.println(current.data);

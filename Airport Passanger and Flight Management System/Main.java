@@ -13,6 +13,8 @@ public class Main {
                 testTask1();
         System.out.println(" \n Task 2 - Test Scenario ");
                 testTask2();
+        System.out.println(" \n Task 3 - Test Scenario ");
+        testTask3();
     }
 
      //* Date: 24.11.2026
@@ -71,5 +73,28 @@ public class Main {
         System.out.println("\nRemaining queue");
         boardingQueue.printQueue();
 
+    }
+
+    //* Date: 5.12.2026
+    public static void testTask3(){
+
+        BoardingStack boardingStack = new BoardingStack();
+
+        // 1. Add 5 boarding records
+        boardingStack.push(new BoardingRecord(4848, "TK1938", 2001L));
+        boardingStack.push(new BoardingRecord(0606, "TK1881", 2002L));
+        boardingStack.push(new BoardingRecord(6868, "TK1923", 2003L));
+        boardingStack.push(new BoardingRecord(0645, "TK2005", 2004L));
+        boardingStack.push(new BoardingRecord(1642, "TK2026", 2005L));
+
+        // 2. Process (pop) 2 records
+        System.out.println("\nProcessing 2 boarding records:");
+        System.out.println("Popped: " +boardingStack.pop());
+        System.out.println("Popped: " + boardingStack.pop());
+
+
+        // 3. Print the remaining stack
+        System.out.println("\nRemaining stack:");
+        boardingStack.printStack();
     }
 }
