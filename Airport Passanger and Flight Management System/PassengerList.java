@@ -4,7 +4,6 @@
  * Student Name: Sinan Mert Saranç
  * Student ID: 250446002
  * Date: 23.11.2026
- * Description: Singly linked list implementation to manage passengers.
  */
 
 public class PassengerList{
@@ -24,7 +23,7 @@ public class PassengerList{
         this.head = null;
     }
 
-    // Add a passsenger to passenger list
+    // Add a passenger to passenger list
     public void addPassenger(Passenger p){
 
         Node newNode = new Node(p);
@@ -77,7 +76,7 @@ public class PassengerList{
         return null;
     }
 
-    // For print passenger list
+    // Print passenger list
     public void printList() {
         Node currNode = this.head;
 
@@ -87,5 +86,6 @@ public class PassengerList{
             System.out.println(currNode.data);
             currNode = currNode.next;
         }
+        System.out.print("\n");
     }
 }

@@ -4,65 +4,68 @@
  * Student Name: Sinan Mert Saranç
  * Student ID: 250446002
  * Date: 03.12.2026
- * Description: Implements a Linked List-based LIFO stack to manage recent boarding records.
  */
 
 public class BoardingStack {
 
-    // Inner Node class for the Linked List stack
-    private class Node {
-        BoardingRecord data;
-        Node next;
+    private class RecordStack {
+        BoardingRecord recordData;
+        RecordStack link;
 
-        Node(BoardingRecord data) {
-            this.data= data;
-            this.next =null;
+        RecordStack(BoardingRecord recordData) {
+            this.recordData = recordData;
+            this.link = null;
         }
     }
-    private Node top;
 
-    public BoardingStack() {
-        this.top = null;
-    }
+    private RecordStack lastRecord;
+    public BoardingStack(){this.lastRecord = null;}
 
-    // Add a drop record.
+    public boolean topChecker(){return (this.lastRecord == null);}
+
+    // For add a drop record
     public void push(BoardingRecord record) {
-        Node newNode = new Node(record);
-        newNode.next= this.top;
-        this.top= newNode;
-        System.out.println("Pushed: " +record);
+        RecordStack newStack = new RecordStack(record);
+        if (newStack == null){
+            System.out.println("Heap is full.");
+            return;
+        }
+        newStack.recordData = record;
+        newStack.link= this.lastRecord;
+        this.lastRecord = newStack;
     }
 
-    // Remove and return the top record.
+    // For delete and return deleted record
     public BoardingRecord pop() {
-        if (this.top == null) {
-            System.out.println("Stack is empty! Nothing to pop.");
+        if (topChecker()) {
+            System.out.println("Stack is empty.");
             return null;
         }
-        BoardingRecord poppedRecord =this.top.data;
-        this.top = this.top.next;
-        return poppedRecord;
+        BoardingRecord deletedRecord =this.lastRecord.recordData;
+        this.lastRecord = this.lastRecord.link;
+        return deletedRecord;
     }
 
-    // View the most recent record without removing it.
+    // To show last record
     public BoardingRecord peek() {
-        if (this.top== null) {
+        if (topChecker()) {
             return null;
         }
-        return this.top.data;
+        return this.lastRecord.recordData;
     }
 
-    // Print all drop records.
+    // Print all drop records
     public void printStack() {
-        if (this.top== null) {
-            System.out.println("Boarding Stack is empty.");
+        if (topChecker()) {
+            System.out.println("Stack is empty.");
             return;
         }
         System.out.println("Current Boarding Stack:");
-        Node current = this.top;
+        RecordStack current = this.lastRecord;
         while (current!=null) {
-            System.out.println(current.data);
-            current = current.next;
+            System.out.println(current.recordData);
+            current = current.link;
         }
+        System.out.print("\n");
     }
 }

@@ -4,78 +4,86 @@
  * Student Name: Sinan Mert Saranç
  * Student ID: 250446002
  * Date: 27.11.2026
- * Description: Implements a Linked List-based FIFO queue to manage passenger boarding requests.
  */
 
 public class BoardingQueue {
 
-    // Inner Node class for the Linked List queue
-    private class Node {
+    private class Queue{
         BoardingRequest data;
-        Node next;
-        Node(BoardingRequest data) {
+        Queue next;
+
+        Queue(BoardingRequest data){
             this.data = data;
             this.next = null;
         }
     }
 
-    private Node front;
-    private Node rear;
+    private Queue front;
+    private Queue rear;
     private int count;
 
-    // Constructor to initialize an empty queue
-    public BoardingQueue() {
-        this.front = null;
+    public BoardingQueue(){
+
+        this. front = null;
         this.rear = null;
         this.count = 0;
     }
 
-    // Add a boarding request to the queue.
-    public void enqueue(BoardingRequest request) {
-        Node newNode = new Node(request);
-        if (this.rear == null) {
-            this.front = newNode;
-            this.rear = newNode;
-        } else {
-            this.rear.next = newNode;
-            this.rear = newNode;
-        }
-        count++;
-        System.out.println("Enqueued: " + request);
+    public boolean frontChecker(){
+        return (front == null);
     }
 
-    // Remove and return the first registration request.
+    public boolean rearChecker(){
+        return (rear == null);
+    }
+
+    // For add a boarding request
+    public void enqueue(BoardingRequest request) {
+        Queue newQueue = new Queue(request);
+        if (rearChecker()) {
+            front = newQueue;
+            rear = newQueue;
+        } else {
+            rear.next = newQueue;
+            rear = newQueue;
+        }
+        count ++;
+        System.out.println("Added to queue: " + request);
+    }
+
+    // For remove and return the first request
     public BoardingRequest dequeue() {
-        if (this.front == null) {
-            System.out.println("Queue is empty! Nothing to dequeue.");
+        if (frontChecker()) {
+            System.out.println("Queue is empty.");
             return null;
         }
-        BoardingRequest removedRequest = this.front.data;
-        this.front = this.front.next;
-
-        if (this.front == null) {
-            this.rear = null;
+        BoardingRequest dequeuedRequest = front.data;
+        front = front.next;
+        if (frontChecker()){
+            rear = null;
         }
-        count--;
-        return removedRequest;
+        count --;
+        return dequeuedRequest;
     }
 
-    // Return the number of requests in the queue.
+    // For return the number of requests
     public int size() {
         return count;
     }
 
-    // Print all requests in the queue.
+    // Print the all requests
     public void printQueue() {
-        if (this.front == null) {
+        if (frontChecker()) {
             System.out.println("Boarding Queue is empty.");
             return;
         }
-        System.out.println("Current Boarding Queue (Size: " + size() + "):");
-        Node current = this.front;
+        System.out.println("Current Boarding Queue:");
+        System.out.println("(This queue's size is " + size() + ".)");
+        Queue current = front;
         while (current != null) {
             System.out.println(current.data);
             current = current.next;
         }
+        System.out.print("\n");
     }
 }

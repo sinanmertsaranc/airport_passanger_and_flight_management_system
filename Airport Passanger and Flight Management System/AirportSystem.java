@@ -4,7 +4,6 @@
  * Student Name: Sinan Mert Saranç
  * Student ID: 250446002
  * Date: 07.12.2026
- * Description: Integrates PassengerList, BoardingQueue, BoardingStack, and ticket class sorting.
  */
 
 public class AirportSystem {
@@ -13,90 +12,78 @@ public class AirportSystem {
     private BoardingQueue boardingQueue;
     private BoardingStack boardingStack;
 
-    // Tracks registered passengers locally so PassengerList remains untouched
-    private Passenger[] registeredPassengers;
-    private int passengerCount;
+    private Passenger[] listedPassengers;
+    private int totalPassengersCount;
 
-    // Constructor to initialize all sub-systems
     public AirportSystem() {
-        this.passengerList =new PassengerList();
+        this.passengerList = new PassengerList();
         this.boardingQueue = new BoardingQueue();
         this.boardingStack = new BoardingStack();
-        this.registeredPassengers = new Passenger[100];
-        this.passengerCount = 0;
+        this.listedPassengers = new Passenger[100];
+        this.totalPassengersCount = 0;
     }
 
-    //Add a passenger to the system
+    // Add a passenger to passenger list
     public void addPassenger(Passenger passenger) {
-        passengerList.addPassenger(passenger);
-        if (passengerCount <registeredPassengers.length) {
-            registeredPassengers[passengerCount++] = passenger;
+        if (passenger == null){
+            return;
         }
+        passengerList.addPassenger(passenger);
+        if (totalPassengersCount >= listedPassengers.length) {
+            System.out.println("Passenger's list is full");
+            return;
+        }
+        listedPassengers[totalPassengersCount] = passenger;
+        totalPassengersCount = totalPassengersCount + 1;
     }
 
-    // Add a boarding request to the queue
-    public void addBoardingRequest(BoardingRequest request) {
-        boardingQueue.enqueue(request);
-    }
+    // Puts a new check-in or boarding request at the end of the waiting queue
+    public void addBoardingRequest(BoardingRequest request){boardingQueue.enqueue(request);}
 
-    // Add a boarding record to the stack
-    public void addBoardingRecord(BoardingRecord record) {
-        boardingStack.push(record);
-    }
+    // For add a drop record
+    public void addBoardingRecord(BoardingRecord record){boardingStack.push(record);}
 
     // Process a boarding request
     public void processBoardingRequest() {
-        BoardingRequest processed = boardingQueue.dequeue();
-        if (processed != null) {
-            System.out.println("Processed Boarding Request: " + processed);
-            BoardingRecord record = new BoardingRecord(
-                    processed.getPassengerId(),
-                    processed.getFlightNumber(),
-                    processed.getRequestTime()
-            );
-            boardingStack.push(record);
+        BoardingRequest currentRequest = boardingQueue.dequeue();
+        if (currentRequest == null) {
+            return;
         }
+        boardingStack.push(new BoardingRecord(currentRequest.getPassengerId(), currentRequest.getFlightNumber(), currentRequest.getRequestTime()));
     }
 
-    // Print the current system state
-    public void printLinkedList() {
-        System.out.println("\n--- Registered Passengers (Linked List) ---");
-        passengerList.printList();
+    // Print passenger list
+    public void printLinkedList(){passengerList.printList();}
+    // Print boarding queue
+    public void printQueue(){boardingQueue.printQueue();}
+    // Print boarding stack
+    public void printStack(){boardingStack.printStack();}
+    // Print all system
+    public void printAllSystem(){
+        printLinkedList();
+        printQueue();
+        printStack();
     }
 
-    public void printQueue() {
-        System.out.println("\n--- Waiting Boarding Requests (Queue) ---");
-        boardingQueue.printQueue();
+    // To define rank for ticket classes (First, Business, Economy)
+    private int getTicketClass(String ticketClass) {
+        if (ticketClass.equalsIgnoreCase("First")) {return 1;}
+        else if (ticketClass.equalsIgnoreCase("Business")) {return 2;}
+        else {return 3;}
     }
 
-    public void printStack() {
-        System.out.println("\n--- Completed/Dropped Boarding Records (Stack) ---");
-        boardingStack.printStack();
-    }
-
-    // Helper method to assign priority rank to ticket classes (First -> Business -> Economy)
-    private int getTicketClassPriority(String ticketClass) {
-        if (ticketClass.equalsIgnoreCase("First")) {
-            return 1;
-        } else if (ticketClass.equalsIgnoreCase("Business")) {
-            return 2;
-        } else {
-            return 3; // Economy
-        }
-    }
-
-    // Add a sorting algorithm such as Bubble Sort, Insertion Sort, or Merge Sort to organize passengers by ticketClass.
+    // For sort and print passengers by ticket class (Bubble Sort)
     public void sortAndPrintPassengersByTicketClass() {
-        // Copy active passengers to avoid altering original insertion order
-        Passenger[] sorted = new Passenger[passengerCount];
-        for (int i = 0; i< passengerCount; i++) {
-            sorted[i] = registeredPassengers[i];
+
+        Passenger[] sorted = new Passenger[totalPassengersCount];
+        for (int i = 0; i< totalPassengersCount; i++) {
+            sorted[i] = listedPassengers[i];
         }
 
-        for (int i = 0; i < passengerCount - 1; i++) {
-            for (int j = 0; j < passengerCount - i - 1; j++) {
-                int p1 = getTicketClassPriority(sorted[j].getTicketClass());
-                int p2 = getTicketClassPriority(sorted[j + 1].getTicketClass());
+        for (int i = 0; i < totalPassengersCount - 1; i++) {
+            for (int j = 0; j < totalPassengersCount - i - 1; j++) {
+                int p1 = getTicketClass(sorted[j].getTicketClass());
+                int p2 = getTicketClass(sorted[j + 1].getTicketClass());
                 if (p1 > p2) {
                     Passenger temp =sorted[j];
                     sorted[j] = sorted[j + 1];
@@ -105,8 +92,8 @@ public class AirportSystem {
             }
         }
 
-        System.out.println("\n--- Passengers Sorted by Ticket Class (First -> Business -> Economy) ---");
-        for (int i = 0; i < passengerCount; i++) {
+        System.out.print("Passengers Sorted by Ticket Class (First, Business, Economy)\n");
+        for (int i = 0; i < totalPassengersCount; i++) {
             System.out.println(sorted[i]);
         }
     }

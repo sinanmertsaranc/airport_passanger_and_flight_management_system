@@ -4,14 +4,13 @@
  * Student Name: Sinan Mert Saranç
  * Student ID: 250446002
  * Date: 02.12.2026
- * Description: Stores completed or dropped boarding record attributes (ID, flight number, request time).
  */
 
-public class BoardingRecord {
+public class BoardingRecord{
 
+    private long requestTime;
     private int passengerId;
     private String flightNumber;
-    private long requestTime;
 
     // This is for to define our passenger informations
     public BoardingRecord(int passengerId, String flightNumber, long requestTime){
@@ -20,20 +19,13 @@ public class BoardingRecord {
         this.requestTime = requestTime;
     }
 
-    // This is for to get Passenger ID (ID of the passenger requesting registration.)
-    public int getPassengerId(){
-        return passengerId;
-    }
+    // This is for to get passenger id, flight number, request time
+    public long getRequestTime(){return requestTime;}
 
-    // This is for to get Flight Number (Flight Number being requested.)
-    public String getFlightNumber(){
-        return flightNumber;
-    }
+    public int getPassengerId(){return passengerId;}
 
-    // This is for to get Request Time (Timestamp of the request.)
-    public long getRequestTime(){
-        return requestTime;
-    }
+    public String getFlightNumber(){return flightNumber;}
+
 
     @Override
     public String toString() {
