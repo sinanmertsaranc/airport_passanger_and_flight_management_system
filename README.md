@@ -32,4 +32,4 @@ java Main
 
 ## Author
 
-- **Sinan Mert Saranç** (250446002) - Software Engineering, Türk Hava Kurumu Üniversitesi
+- **Sinan Mert Saranç** (250446002) - Software Engineering, University of Turkish Aeronautical Association (UTAA)
